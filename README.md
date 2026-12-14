@@ -15,7 +15,7 @@ SoftUni Data Science project. Countries: Bulgaria, Greece, Croatia, Spain and Po
 3. Run from the repository root so `data/` is found. No API access is required.
 
 ## Methods
-Descriptive statistics; country time-series plots; 2021–2022 event comparison; pre/post period comparison; scatter plots; Pearson and Spearman correlations; one-year lag sensitivity; OLS with country fixed intercepts (descriptive only); first-difference sensitivity checks.
+Descriptive statistics, 2022 event comparison, Spearman correlations, Holm adjustment, four OLS specifications (country FE, common trend, country trends, two-way FE), HC3 intervals, regression diagnostics, first differences, one-year lead and leave-one-country-out checks.
 
 ## Findings and interpretation
 The notebook computes the estimates from the bundled data. The central finding to inspect is that all five countries show higher inflation in 2022 versus 2021, while NPL ratios fell in four and rose slightly in Spain. This is a descriptive contrast, not a causal paradox. Country-specific and structural effects limit pooled interpretations. Statistical significance is not equated with practical or causal importance.
