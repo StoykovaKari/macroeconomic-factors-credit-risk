@@ -1,19 +1,33 @@
 # Macroeconomic Factors and Credit Risk: Evidence from Five European Countries
 
-SoftUni Data Science project, 2016–2024, Bulgaria, Greece, Croatia, Germany and Spain.
+SoftUni Data Science project. Countries: Bulgaria, Greece, Croatia, Spain and Portugal. Period: 2016–2024.
 
-## Running offline
-1. Install dependencies from `requirements.txt`.
-2. Open `Macroeconomic_Factors_and_Credit_Risk.ipynb` in Jupyter.
-3. Keep the CSV inputs in the `data/` folder.
-4. Run all cells in order. No API requests or `requests` package are needed.
+## Contents
+- `Macroeconomic_Factors_and_Credit_Risk.ipynb`: documented Python analysis, EDA, rank correlations, exploratory country-fixed-intercept regression, robustness checks and limitations.
+- `data/npl.csv`: World Bank `FB.AST.NPER.ZS` annual NPL ratio, from the provided World Bank export.
+- `data/inflation.csv`: Eurostat HICP annual average change (`RCH_A_AVG`, `TOTAL`), transcribed from supplied table.
+- `data/unemployment.csv`: Eurostat annual unemployment (`une_rt_a`, total sex, 15–74, % of labour force), transcribed from supplied table.
+- `requirements.txt`: Python dependencies.
 
-## Data
-- `data/npl.csv`: World Bank `FB.AST.NPER.ZS` (original supplied CSV export).
-- `data/inflation.csv`: Eurostat annual HICP `RCH_A_AVG`, `TOTAL` (transcribed from supplied table).
-- `data/unemployment.csv`: Eurostat `une_rt_a`, 15–74, total, % of labour force (transcribed from supplied table).
-- `data/interest_rates.csv`: **pending** original ECB MIR CSV export; optional until supplied.
+## How to run
+1. Use Python 3.11+ and install dependencies: `pip install -r requirements.txt`.
+2. Open `Macroeconomic_Factors_and_Credit_Risk.ipynb` in Jupyter and run all cells.
+3. Run from the repository root so `data/` is found. No API access is required.
 
-The notebook performs country-year merging, missingness checks and preliminary visualization. It is a working draft, not a completed statistical analysis. The ECB series covers new consumer lending to households, unlike the all-loans NPL ratio.
+## Methods
+Descriptive statistics; country time-series plots; scatter plots; Pearson correlation; Spearman rank correlation; OLS with country fixed intercepts (descriptive only); first-difference sensitivity checks.
 
-Sources: https://data.worldbank.org/indicator/FB.AST.NPER.ZS ; https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_ainr/default/table ; https://ec.europa.eu/eurostat/databrowser/view/une_rt_a/default/table ; https://data.ecb.europa.eu/data/datasets/MIR
+## Findings and interpretation
+The notebook computes the estimates from the bundled data. The main descriptive pattern is declining NPL ratios and an inflation spike in 2022. Country-specific and structural effects limit pooled interpretations. Statistical significance is not equated with practical or causal importance.
+
+## Important limitation
+The original ECB consumer lending rate export was pasted as text in the conversation, but not supplied as a CSV file. Consequently **interest rates are not included in the final numerical analysis**. The title intentionally uses the broader term macroeconomic factors. No unsupported interest-rate results are presented.
+
+## Sources
+- [World Bank NPL indicator](https://data.worldbank.org/indicator/FB.AST.NPER.ZS)
+- [Eurostat HICP](https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_ainr/default/table)
+- [Eurostat unemployment](https://ec.europa.eu/eurostat/databrowser/view/une_rt_a/default/table)
+- [ECB MIR, potential extension](https://data.ecb.europa.eu/data/datasets/MIR)
+
+## Data quality
+The five selected countries have complete NPL, inflation and unemployment observations for 2016–2024 in the provided extracts. The Eurostat unemployment extract flags breaks for Bulgaria in 2019 and 2024. Values may be revised by source providers. Analysis is observational and exploratory.
