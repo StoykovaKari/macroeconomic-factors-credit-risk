@@ -1,4 +1,6 @@
 pandas>=2.1
 numpy>=1.26
 matplotlib>=3.8
-jupyterlab>=4
+scipy>=1.11
+statsmodels>=0.14
+notebook>=7
